@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="docRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zakat on Bank Savings, Salary &amp; Deposits | زكاة المدخرات البنكية</title>
+  <meta name="description" content="Complete guide to calculating 2.5% Zakat on bank savings, monthly salary, fluctuating balances, and investment deposits." />
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #f3f6f4; color: #1e293b; line-height: 1.6; }
+    nav { background: #044e3a; padding: 12px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; align-items: center; }
+    nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    nav a:hover { text-decoration: underline; }
+    .lang-btn { background: #10b981; color: #fff; border: 0; padding: 6px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    header { background: #065f46; color: #fff; padding: 24px 16px; text-align: center; }
+    .wrap { max-width: 760px; margin: 20px auto; padding: 0 16px; }
+    .ad-box { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 16px; margin: 18px 0; border-radius: 8px; font-size: 0.85rem; }
+    .box { background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,.06); margin-bottom: 20px; }
+    h2 { color: #065f46; margin-top: 0; }
+    .tip { background: #ecfdf5; border-inline-start: 4px solid #059669; padding: 12px 16px; border-radius: 6px; margin: 12px 0; }
+    .cta { display: inline-block; background: #059669; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-top: 10px; }
+    footer { text-align: center; padding: 24px; color: #64748b; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" id="mHome">Calculator</a>
+    <a href="zakat-on-gold.html" id="mGold">Gold Guide</a>
+    <a href="zakat-on-savings.html" id="mSav">Savings Guide</a>
+    <a href="zakat-on-stocks.html" id="mStk">Stocks Guide</a>
+    <a href="nisab-guide.html" id="mNis">Nisab Guide</a>
+    <a href="about.html" id="mAbout">About</a>
+    <button class="lang-btn" onclick="switchLang()" id="lBtn">العربية</button>
+  </nav>
+
+  <header>
+    <h1 id="hMain">Zakat on Bank Savings &amp; Cash</h1>
+    <p id="hSub">How to calculate 2.5% Zakat on savings accounts, monthly salary, and fluctuating balances</p>
+  </header>
+
+  <div class="wrap">
+    <div class="ad-box">[Top Ad Space — Paste your Halal Ad Network / AdSense code here later]</div>
+
+    <div class="box">
+      <h2 id="s1Title">1. When is Zakat Due on Cash &amp; Bank Accounts?</h2>
+      <p id="s1Body">Zakat is obligatory on all liquid cash—including checking accounts, savings accounts, digital wallets, and cash kept at home—when two conditions are met:</p>
+      <ul>
+        <li id="s1Li1"><strong>Reaching the Nisab:</strong> Your total cash plus any gold, silver, or trade investments equals or exceeds the value of 85 grams of pure 24k gold.</li>
+        <li id="s1Li2"><strong>Passing of One Lunar Year (Hawl):</strong> Your wealth remains above the Nisab threshold for one full Islamic Hijri year (354 days).</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 id="s2Title">2. How to Handle Monthly Salary &amp; Changing Balances</h2>
+      <p id="s2Body">Because salaries enter your account every month and expenses leave regularly, tracking the exact lunar year for every single pound or dollar is impractical. Islamic scholars recommend a simple, unified method:</p>
+      <div class="tip" id="s2Tip">
+        <strong>The Annual Zakat Date Method:</strong> Pick one fixed Hijri date each year (such as <strong>1st of Ramadan</strong>). On that date, add up all cash and bank balances currently in your possession, subtract immediate debts due, and pay <strong>2.5%</strong> of the net total if it meets the Nisab—even if part of that money was earned recently.
+      </div>
+    </div>
+
+    <div class="ad-box">[Middle Ad Space — Paste your Halal Ad Network / AdSense code here later]</div>
+
+    <div class="box">
+      <h2 id="s3Title">3. What About Fixed Deposits &amp; Investment Certificates?</h2>
+      <p id="s3Body">For permissible Islamic investment deposits or certificates held for savings, Zakat is calculated at <strong>2.5% on the total principal amount</strong> plus any accumulated permissible profits available to you on your annual Zakat due date.</p>
+      <p id="s3Note"><em>Note: Monthly living expenses you spend before your Zakat date are not subject to Zakat—only the net surplus remaining on your Zakat due date is calculated.</em></p>
+      <a href="index.html" class="cta" id="ctaBtn">Calculate Your Savings Zakat &rarr;</a>
+    </div>
+  </div>
+
+  <footer id="fFoot">&copy; 2026 Halal Zakat Calculator</footer>
+
+  <script>
+    let lang = 'en';
+    const txt = {
+      en: {
+        dir: 'ltr', btn: 'العربية',
+        mHome: 'Calculator', mGold: 'Gold Guide', mSav: 'Savings Guide', mStk: 'Stocks Guide', mNis: 'Nisab Guide', mAbout: 'About',
+        hMain: 'Zakat on Bank Savings & Cash', hSub: 'How to calculate 2.5% Zakat on savings accounts, monthly salary, and fluctuating balances',
+        s1Title: '1. When is Zakat Due on Cash & Bank Accounts?',
+        s1Body: 'Zakat is obligatory on all liquid cash—including checking accounts, savings accounts, digital wallets, and cash kept at home—when two conditions are met:',
+        s1Li1: 'Reaching the Nisab: Your total cash plus any gold, silver, or trade investments equals or exceeds the value of 85 grams of pure 24k gold.',
+        s1Li2: 'Passing of One Lunar Year (Hawl): Your wealth remains above the Nisab threshold for one full Islamic Hijri year (354 days).',
+        s2Title: '2. How to Handle Monthly Salary & Changing Balances',
+        s2Body: 'Because salaries enter your account every month and expenses leave regularly, tracking the exact lunar year for every single pound or dollar is impractical. Islamic scholars recommend a simple, unified method:',
+        s2Tip: 'The Annual Zakat Date Method: Pick one fixed Hijri date each year (such as 1st of Ramadan). On that date, add up all cash and bank balances currently in your possession, subtract immediate debts due, and pay 2.5% of the net total if it meets the Nisab—even if part of that money was earned recently.',
+        s3Title: '3. What About Fixed Deposits & Investment Certificates?',
+        s3Body: 'For permissible Islamic investment deposits or certificates held for savings, Zakat is calculated at 2.5% on the total principal amount plus any accumulated permissible profits available to you on your annual Zakat due date.',
+        s3Note: 'Note: Monthly living expenses you spend before your Zakat date are not subject to Zakat—only the net surplus remaining on your Zakat due date is calculated.',
+        ctaBtn: 'Calculate Your Savings Zakat →', fFoot: '© 2026 Halal Zakat Calculator'
+      },
+      ar: {
+        dir: 'rtl', btn: 'English',
+        mHome: 'الحاسبة', mGold: 'زكاة الذهب', mSav: 'زكاة المدخرات', mStk: 'زكاة الأسهم', mNis: 'دليل النصاب', mAbout: 'من نحن',
+        hMain: 'زكاة المدخرات البنكية والرواتب', hSub: 'كيف تحسب زكاة مالك (2.5%) على الحسابات البنكية والرواتب الشهرية المتغيرة',
+        s1Title: '1. متى تجب الزكاة على النقود والحسابات البنكية؟',
+        s1Body: 'تجب الزكاة بنسبة 2.5% على جميع الأموال النقدية السائلة—سواء كانت في حساب جاري أو توفير أو محفظة إلكترونية أو نقداً في المنزل—بتحقق شرطين:',
+        s1Li1: 'بلوغ النصاب: أن يبلغ مجموع ما تملكه من نقود وذهب وفضة وعروض تجارة قيمة 85 جراماً من الذهب الخالص (عيار 24).',
+        s1Li2: 'مرور الحول: أن يمر على بلوغ المال للنصاب عام هجري كامل (354 يوماً) دون أن ينقص عن النصاب.',
+        s2Title: '2. كيف تحسب الزكاة على الراتب الشهري والرصيد المتغير؟',
+        s2Body: 'لأن الراتب يدخل الحساب شهرياً وتخرج منه المصروفات باستمرار، يصعب تتبع حول كل مبلغ بمفرده. لذا يُنصح بالطريقة الموحدة الميسرة:',
+        s2Tip: 'طريقة تحديد يوم سنوي للزكاة: حدد يوماً هجرياً ثابتاً كل عام (مثل الأول من رمضان). في هذا اليوم اجمع كل ما تملكه من نقد وأرصدة بنكية، واخصم الديون الحالة، وأخرج 2.5% من الصافي إذا بلغ النصاب.',
+        s3Title: '3. ماذا عن الودائع والشهادات الاستثمارية؟',
+        s3Body: 'بالنسبة للودائع أو الشهادات الاستثمارية المتوافقة مع الشريعة، تُحسب الزكاة بنسبة 2.5% على أصل المبلغ المودع مضافاً إليه الأرباح المتراكمة في يوم وجوب زكاتك السنوي.',
+        s3Note: 'ملاحظة: مصروفات المعيشة التي تنفقها خلال العام قبل موعد الزكاة لا زكاة عليها، وإنما تُخرج الزكاة على الفائض المتبقي يوم الحول فقط.',
+        ctaBtn: 'احسب زكاة مدخراتك الآن ←', fFoot: '© 2026 حاسبة الزكاة الشرعية'
+      }
+    };
+    function switchLang(force) {
+      lang = force || (lang === 'en' ? 'ar' : 'en');
+      localStorage.setItem('siteLang', lang);
+      const t = txt[lang];
+      document.getElementById('docRoot').lang = lang;
+      document.getElementById('docRoot').dir = t.dir;
+      ['mHome','mGold','mSav','mStk','mNis','mAbout','hMain','hSub','s1Title','s1Body','s1Li1','s1Li2','s2Title','s2Body','s2Tip','s3Title','s3Body','s3Note','ctaBtn','fFoot'].forEach(k => document.getElementById(k).textContent = t[k]);
+      document.getElementById('lBtn').textContent = t.btn;
+    }
+    if (localStorage.getItem('siteLang') === 'ar') switchLang('ar');
+  </script>
+</body>
+</html>
