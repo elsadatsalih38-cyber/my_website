@@ -1,13 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" id="htmlTag">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simple Zakat Calculator | Fast & Accurate</title>
-  <meta name="description" content="Calculate your annual Zakat (2.5%) on cash, gold, silver, and investments easily and privately." />
+  <title>Halal Zakat Calculator | حاسبة الزكاة</title>
+  <meta name="description" content="Calculate your annual Zakat (2.5%) on cash, gold, silver, and investments easily and privately in English or Arabic." />
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #f4f7f6; color: #1f2937; line-height: 1.6; }
+    nav { background: #044e3a; padding: 0.75rem 1rem; text-align: center; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 15px; }
+    nav a { color: white; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    nav a:hover { text-decoration: underline; }
+    .lang-btn {
+      background: #10b981; color: white; border: none; padding: 0.35rem 0.8rem;
+      border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.85rem; width: auto; margin: 0;
+    }
+    .lang-btn:hover { background: #059669; }
     header { background: #065f46; color: white; padding: 1.5rem 1rem; text-align: center; }
     header h1 { margin: 0; font-size: 1.8rem; }
     header p { margin: 0.4rem 0 0; opacity: 0.9; font-size: 0.95rem; }
@@ -20,13 +28,13 @@
     .form-group { margin-bottom: 1rem; }
     label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
     input { width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; }
-    button {
+    .calc-btn {
       width: 100%; background: #059669; color: white; border: none; padding: 0.9rem;
       font-size: 1.05rem; font-weight: 600; border-radius: 8px; cursor: pointer; margin-top: 0.5rem;
     }
-    button:hover { background: #047857; }
+    .calc-btn:hover { background: #047857; }
     .result {
-      margin-top: 1.2rem; padding: 1rem; background: #ecfdf5; border-left: 4px solid #059669;
+      margin-top: 1.2rem; padding: 1rem; background: #ecfdf5; border-inline-start: 4px solid #059669;
       border-radius: 6px; display: none;
     }
     .result h3 { margin: 0 0 0.3rem; color: #065f46; }
@@ -35,42 +43,49 @@
 </head>
 <body>
 
+  <nav>
+    <a href="index.html" id="navCalc">Calculator</a>
+    <a href="zakat-on-gold.html" id="navGold">Gold Zakat Guide</a>
+    <a href="about.html" id="navAbout">About & Contact</a>
+    <button class="lang-btn" onclick="toggleLanguage()" id="langToggle">العربية</button>
+  </nav>
+
   <header>
-    <h1>Halal Zakat Calculator</h1>
-    <p>Calculate your 2.5% annual Zakat quickly and privately in your browser</p>
+    <h1 id="titleText">Halal Zakat Calculator</h1>
+    <p id="subtitleText">Calculate your 2.5% annual Zakat quickly and privately in your browser</p>
   </header>
 
   <div class="container">
 
-    <!-- TOP AD SLOT: Replace this div's contents with your Halal Ad Network or AdSense script -->
+    <!-- TOP AD SLOT: Replace with your Halal Ad Network or AdSense script -->
     <div class="ad-slot" id="top-ad-banner">
       [Top Ad Space — Paste your Halal Ad Network / AdSense code here later]
     </div>
 
     <div class="card">
-      <h2>Enter Your Eligible Assets</h2>
+      <h2 id="formHeading">Enter Your Eligible Assets</h2>
       <div class="form-group">
-        <label for="cash">Cash & Bank Balances</label>
+        <label for="cash" id="lblCash">Cash & Bank Balances</label>
         <input type="number" id="cash" placeholder="0" min="0" />
       </div>
       <div class="form-group">
-        <label for="gold">Value of Gold & Silver</label>
+        <label for="gold" id="lblGold">Value of Gold & Silver</label>
         <input type="number" id="gold" placeholder="0" min="0" />
       </div>
       <div class="form-group">
-        <label for="investments">Shares, Trade Goods & Other Savings</label>
+        <label for="investments" id="lblInv">Shares, Trade Goods & Other Savings</label>
         <input type="number" id="investments" placeholder="0" min="0" />
       </div>
       <div class="form-group">
-        <label for="debts">Minus: Immediate Debts & Liabilities</label>
+        <label for="debts" id="lblDebts">Minus: Immediate Debts & Liabilities</label>
         <input type="number" id="debts" placeholder="0" min="0" />
       </div>
       <div class="form-group">
-        <label for="nisab">Current Nisab Threshold (Value of 85g Gold in your currency)</label>
-        <input type="number" id="nisab" placeholder="e.g. 7500" min="0" />
+        <label for="nisab" id="lblNisab">Current Nisab Threshold (Value of 85g Gold in your currency)</label>
+        <input type="number" id="nisab" placeholder="e.g. 350000" min="0" />
       </div>
 
-      <button onclick="calculateZakat()">Calculate Zakat</button>
+      <button class="calc-btn" onclick="calculateZakat()" id="btnCalc">Calculate Zakat</button>
 
       <div class="result" id="resultBox">
         <h3 id="zakatDue">Zakat Due: 0.00</h3>
@@ -78,29 +93,120 @@
       </div>
     </div>
 
-    <!-- MIDDLE AD SLOT: Replace this div's contents with your Halal Ad Network or AdSense script -->
+    <!-- MIDDLE AD SLOT: Replace with your Halal Ad Network or AdSense script -->
     <div class="ad-slot" id="middle-ad-banner">
       [Middle Ad Space — Paste your Halal Ad Network / AdSense code here later]
     </div>
 
     <div class="card">
-      <h3>How Zakat is Calculated</h3>
-      <p>Zakat is 2.5% (1/40th) of your net wealth held for one full lunar year (Hawl), provided your total net assets equal or exceed the Nisab threshold (the market value of 85 grams of pure gold or 595 grams of silver).</p>
+      <h3 id="howHeading">How Zakat is Calculated</h3>
+      <p id="howText">Zakat is 2.5% (1/40th) of your net wealth held for one full lunar year (Hawl), provided your total net assets equal or exceed the Nisab threshold (the market value of 85 grams of pure gold or 595 grams of silver).</p>
     </div>
 
     <div class="card" id="privacy">
-      <h3>Privacy Policy</h3>
-      <p>All calculations run directly inside your web browser. We do not collect, store, or transmit any of your financial numbers. When advertising is enabled, third-party ad partners may use cookies to display relevant, family-friendly ads.</p>
+      <h3 id="privHeading">Privacy Policy</h3>
+      <p id="privText">All calculations run directly inside your web browser. We do not collect, store, or transmit any of your financial numbers. When advertising is enabled, third-party ad partners may use cookies to display relevant, family-friendly ads.</p>
     </div>
 
   </div>
 
   <footer>
-    <p>&copy; 2026 Halal Zakat Calculator. Built for educational and personal planning purposes.</p>
+    <p id="footerText">&copy; 2026 Halal Zakat Calculator. Built for educational and personal planning purposes.</p>
   </footer>
 
   <script>
+    let currentLang = 'en';
+
+    const translations = {
+      en: {
+        dir: 'ltr',
+        langToggle: 'العربية',
+        navCalc: 'Calculator',
+        navGold: 'Gold Zakat Guide',
+        navAbout: 'About & Contact',
+        titleText: 'Halal Zakat Calculator',
+        subtitleText: 'Calculate your 2.5% annual Zakat quickly and privately in your browser',
+        formHeading: 'Enter Your Eligible Assets',
+        lblCash: 'Cash & Bank Balances',
+        lblGold: 'Value of Gold & Silver',
+        lblInv: 'Shares, Trade Goods & Other Savings',
+        lblDebts: 'Minus: Immediate Debts & Liabilities',
+        lblNisab: 'Current Nisab Threshold (Value of 85g Gold in your currency)',
+        btnCalc: 'Calculate Zakat',
+        howHeading: 'How Zakat is Calculated',
+        howText: 'Zakat is 2.5% (1/40th) of your net wealth held for one full lunar year (Hawl), provided your total net assets equal or exceed the Nisab threshold (the market value of 85 grams of pure gold or 595 grams of silver).',
+        privHeading: 'Privacy Policy',
+        privText: 'All calculations run directly inside your web browser. We do not collect, store, or transmit any of your financial numbers. When advertising is enabled, third-party ad partners may use cookies to display relevant, family-friendly ads.',
+        footerText: '© 2026 Halal Zakat Calculator. Built for educational and personal planning purposes.',
+        dueLabel: 'Zakat Due: ',
+        zeroNote: 'Your net eligible wealth is zero or below.',
+        belowNisab1: 'Your net wealth (',
+        belowNisab2: ') is below the Nisab threshold you entered.',
+        validNote1: 'Calculated at 2.5% on net eligible wealth of ',
+        validNote2: '.'
+      },
+      ar: {
+        dir: 'rtl',
+        langToggle: 'English',
+        navCalc: 'الحاسبة',
+        navGold: 'دليل زكاة الذهب',
+        navAbout: 'من نحن وتواصل معنا',
+        titleText: 'حاسبة الزكاة الشرعية',
+        subtitleText: 'احسب زكاة مالك السنوية (2.5%) بسهولة وخصوصية تامة في متصفحك',
+        formHeading: 'أدخل أصولك الخاضعة للزكاة',
+        lblCash: 'النقد والأرصدة البنكية',
+        lblGold: 'قيمة الذهب والفضة',
+        lblInv: 'الأسهم وعروض التجارة والمدخرات الأخرى',
+        lblDebts: 'يُخصم: الديون والالتزامات الحالة',
+        lblNisab: 'نصاب الزكاة الحالي (قيمة 85 جرام ذهب عيار 24 بعملتك)',
+        btnCalc: 'احسب الزكاة',
+        howHeading: 'كيف تُحسب الزكاة؟',
+        howText: 'تجب الزكاة بنسبة 2.5% (ربع العشر) على صافي المال الذي بلغ النصاب وحال عليه الحول (عام هجري كامل). ويُقدّر النصاب بقيمة 85 جراماً من الذهب الخالص أو 595 جراماً من الفضة.',
+        privHeading: 'سياسة الخصوصية',
+        privText: 'تتم جميع العمليات الحسابية مباشرة داخل متصفحك. نحن لا نجمع أو نخزن أي أرقام مالية تدخلها. عند تفعيل الإعلانات، يتم عرض إعلانات عائلية ومتوافقة مع الضوابط الشرعية فقط.',
+        footerText: '© 2026 حاسبة الزكاة الشرعية. أداة مجانية للتخطيط الشخصي والتوعية.',
+        dueLabel: 'قيمة الزكاة المستحقة: ',
+        zeroNote: 'صافي أموالك الزكوية صفر أو أقل.',
+        belowNisab1: 'صافي أموالك (',
+        belowNisab2: ') أقل من قيمة النصاب التي أدخلتها.',
+        validNote1: 'تم الحساب بنسبة 2.5% على صافي وعاء زكوي قدره ',
+        validNote2: '.'
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      const t = translations[currentLang];
+      const htmlTag = document.getElementById('htmlTag');
+      htmlTag.setAttribute('lang', currentLang);
+      htmlTag.setAttribute('dir', t.dir);
+
+      document.getElementById('langToggle').textContent = t.langToggle;
+      document.getElementById('navCalc').textContent = t.navCalc;
+      document.getElementById('navGold').textContent = t.navGold;
+      document.getElementById('navAbout').textContent = t.navAbout;
+      document.getElementById('titleText').textContent = t.titleText;
+      document.getElementById('subtitleText').textContent = t.subtitleText;
+      document.getElementById('formHeading').textContent = t.formHeading;
+      document.getElementById('lblCash').textContent = t.lblCash;
+      document.getElementById('lblGold').textContent = t.lblGold;
+      document.getElementById('lblInv').textContent = t.lblInv;
+      document.getElementById('lblDebts').textContent = t.lblDebts;
+      document.getElementById('lblNisab').textContent = t.lblNisab;
+      document.getElementById('btnCalc').textContent = t.btnCalc;
+      document.getElementById('howHeading').textContent = t.howHeading;
+      document.getElementById('howText').textContent = t.howText;
+      document.getElementById('privHeading').textContent = t.privHeading;
+      document.getElementById('privText').textContent = t.privText;
+      document.getElementById('footerText').textContent = t.footerText;
+
+      if (document.getElementById('resultBox').style.display === 'block') {
+        calculateZakat();
+      }
+    }
+
     function calculateZakat() {
+      const t = translations[currentLang];
       const cash = parseFloat(document.getElementById('cash').value) || 0;
       const gold = parseFloat(document.getElementById('gold').value) || 0;
       const investments = parseFloat(document.getElementById('investments').value) || 0;
@@ -115,15 +221,15 @@
       resultBox.style.display = 'block';
 
       if (netWealth <= 0) {
-        zakatDue.textContent = 'Zakat Due: 0.00';
-        zakatNote.textContent = 'Your net eligible wealth is zero or below.';
+        zakatDue.textContent = t.dueLabel + '0.00';
+        zakatNote.textContent = t.zeroNote;
       } else if (nisab > 0 && netWealth < nisab) {
-        zakatDue.textContent = 'Zakat Due: 0.00';
-        zakatNote.textContent = 'Your net wealth (' + netWealth.toFixed(2) + ') is below the Nisab threshold you entered.';
+        zakatDue.textContent = t.dueLabel + '0.00';
+        zakatNote.textContent = t.belowNisab1 + netWealth.toFixed(2) + t.belowNisab2;
       } else {
         const zakat = netWealth * 0.025;
-        zakatDue.textContent = 'Zakat Due: ' + zakat.toFixed(2);
-        zakatNote.textContent = 'Calculated at 2.5% on net eligible wealth of ' + netWealth.toFixed(2) + '.';
+        zakatDue.textContent = t.dueLabel + zakat.toFixed(2);
+        zakatNote.textContent = t.validNote1 + netWealth.toFixed(2) + t.validNote2;
       }
     }
   </script>
